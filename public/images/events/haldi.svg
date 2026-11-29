@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="70%">
+      <stop offset="0%" stop-color="#FEFBF2"/>
+      <stop offset="100%" stop-color="#F7EED7"/>
+    </radialGradient>
+    <linearGradient id="goldLine" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#C5A56A"/>
+      <stop offset="50%" stop-color="#9A7B3E"/>
+      <stop offset="100%" stop-color="#C5A56A"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <!-- Minimalist Arch Frame -->
+  <path d="M160,540 L160,235 Q160,105 400,80 Q640,105 640,235 L640,540"
+        fill="none" stroke="url(#goldLine)" stroke-width="1.5" opacity="0.55"/>
+  <path d="M178,540 L178,242 Q178,125 400,102 Q622,125 622,242 L622,540"
+        fill="none" stroke="#B59457" stroke-width="0.9" stroke-dasharray="4 5" opacity="0.45"/>
+  <!-- Soft Botanical Halo -->
+  <circle cx="400" cy="285" r="118" fill="#FDE68A" opacity="0.45"/>
+  <circle cx="400" cy="285" r="126" fill="none" stroke="url(#goldLine)" stroke-width="0.9" opacity="0.4"/>
+  
+      <g transform="translate(400,292)">
+        <path d="M-76,0 Q-72,58 0,62 Q72,58 76,0 Z" fill="#DFC99B" fill-opacity="0.45" stroke="#8B6F38" stroke-width="1.8"/>
+        <ellipse cx="0" cy="0" rx="76" ry="15" fill="#FDE68A" fill-opacity="0.65" stroke="#B59457" stroke-width="1.6"/>
+        <circle cx="-30" cy="-6" r="16" fill="#FACC15" fill-opacity="0.55" stroke="#CA8A04" stroke-width="1.5"/>
+        <circle cx="0" cy="-12" r="20" fill="#FDE047" fill-opacity="0.65" stroke="#CA8A04" stroke-width="1.5"/>
+        <circle cx="32" cy="-5" r="15" fill="#FB923C" fill-opacity="0.45" stroke="#C2410C" stroke-width="1.5"/>
+      </g>
+  <text x="400" y="485" text-anchor="middle" fill="#6D5830" font-family="serif" font-size="18" letter-spacing="6" opacity="0.85">HALDI • हल्दी</text>
+</svg>

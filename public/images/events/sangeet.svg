@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="70%">
+      <stop offset="0%" stop-color="#F6F8FA"/>
+      <stop offset="100%" stop-color="#EAEFF2"/>
+    </radialGradient>
+    <linearGradient id="goldLine" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#C5A56A"/>
+      <stop offset="50%" stop-color="#9A7B3E"/>
+      <stop offset="100%" stop-color="#C5A56A"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <!-- Minimalist Arch Frame -->
+  <path d="M160,540 L160,235 Q160,105 400,80 Q640,105 640,235 L640,540"
+        fill="none" stroke="url(#goldLine)" stroke-width="1.5" opacity="0.55"/>
+  <path d="M178,540 L178,242 Q178,125 400,102 Q622,125 622,242 L622,540"
+        fill="none" stroke="#5E7264" stroke-width="0.9" stroke-dasharray="4 5" opacity="0.45"/>
+  <!-- Soft Botanical Halo -->
+  <circle cx="400" cy="285" r="118" fill="#DFE8EC" opacity="0.45"/>
+  <circle cx="400" cy="285" r="126" fill="none" stroke="url(#goldLine)" stroke-width="0.9" opacity="0.4"/>
+  
+      <g transform="translate(400,288)" stroke="#4A5D50" fill="none" stroke-width="2">
+        <ellipse cx="-14" cy="40" rx="38" ry="44" fill="#C8D5CB" fill-opacity="0.35"/>
+        <line x1="-14" y1="-2" x2="32" y2="-88" stroke="#8B6F38" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="-14" cy="40" r="12" fill="#DFC99B" fill-opacity="0.45"/>
+        <path d="M52,-18 L52,-54 L76,-62 L76,-26" stroke="#8B6F38" stroke-width="2"/>
+        <circle cx="46" cy="-18" r="6" fill="#8B6F38" fill-opacity="0.6"/>
+        <circle cx="70" cy="-26" r="6" fill="#8B6F38" fill-opacity="0.6"/>
+      </g>
+  <text x="400" y="485" text-anchor="middle" fill="#6D5830" font-family="serif" font-size="18" letter-spacing="6" opacity="0.85">SANGEET • संगीत</text>
+</svg>

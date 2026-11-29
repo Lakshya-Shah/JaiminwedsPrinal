@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#030712"/>
+      <stop offset="45%" stop-color="#0A1832"/>
+      <stop offset="75%" stop-color="#1A2C4E"/>
+      <stop offset="100%" stop-color="#3B2A1E"/>
+    </linearGradient>
+    <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E1814"/>
+      <stop offset="35%" stop-color="#0B1528"/>
+      <stop offset="100%" stop-color="#030710"/>
+    </linearGradient>
+    <radialGradient id="palaceGlow" cx="50%" cy="62%" r="48%">
+      <stop offset="0%" stop-color="#F6C453" stop-opacity="0.45"/>
+      <stop offset="55%" stop-color="#D4AF37" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#050B14" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldStone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E6C37A"/>
+      <stop offset="50%" stop-color="#B0843B"/>
+      <stop offset="100%" stop-color="#5C401B"/>
+    </linearGradient>
+    <radialGradient id="windowGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF7D6"/>
+      <stop offset="55%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#B45309" stop-opacity="0.3"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Night Sky -->
+  <rect width="1920" height="740" fill="url(#sky)"/>
+  <rect width="1920" height="740" fill="url(#palaceGlow)"/>
+
+  <!-- Aravali Hills Silhouette -->
+  <path d="M0,620 Q240,470 520,560 T1040,520 T1560,550 T1920,490 L1920,740 L0,740 Z" fill="#081224" opacity="0.85"/>
+  <path d="M0,660 Q320,560 680,620 T1320,580 T1920,610 L1920,740 L0,740 Z" fill="#0B162C"/>
+
+  <!-- Palace Main Complex -->
+  <g transform="translate(0, 20)">
+    <!-- Side Wings -->
+    <rect x="220" y="520" width="1480" height="200" fill="#1F1A17" stroke="#8A692C" stroke-width="1.5"/>
+    <rect x="340" y="450" width="1240" height="75" fill="#2A211B" stroke="#9C7835" stroke-width="1.5"/>
+    <!-- Central Royal Pavilion -->
+    <rect x="740" y="370" width="440" height="350" fill="#32261E" stroke="#C5A059" stroke-width="2"/>
+
+    <!-- Central Grand Dome (Chhatri) -->
+    <path d="M840,370 Q840,250 960,235 Q1080,250 1080,370 Z" fill="url(#goldStone)" stroke="#F3E5AB" stroke-width="1.5"/>
+    <line x1="960" y1="235" x2="960" y2="195" stroke="#F3E5AB" stroke-width="3"/>
+    <circle cx="960" cy="212" r="6" fill="#F3E5AB"/>
+
+    <!-- Flanking Domes -->
+    <g fill="url(#goldStone)" stroke="#E6C37A" stroke-width="1.2">
+      <path d="M720,450 Q720,375 775,365 Q830,375 830,450 Z"/>
+      <line x1="775" y1="365" x2="775" y2="340" stroke="#F3E5AB" stroke-width="2"/>
+      <path d="M1090,450 Q1090,375 1145,365 Q1200,375 1200,450 Z"/>
+      <line x1="1145" y1="365" x2="1145" y2="340" stroke="#F3E5AB" stroke-width="2"/>
+      <path d="M480,450 Q480,390 525,382 Q570,390 570,450 Z"/>
+      <line x1="525" y1="382" x2="525" y2="362" stroke="#F3E5AB" stroke-width="2"/>
+      <path d="M1350,450 Q1350,390 1395,382 Q1440,390 1440,450 Z"/>
+      <line x1="1395" y1="382" x2="1395" y2="362" stroke="#F3E5AB" stroke-width="2"/>
+      <path d="M260,520 Q260,470 300,462 Q340,470 340,520 Z"/>
+      <path d="M1580,520 Q1580,470 1620,462 Q1660,470 1660,520 Z"/>
+    </g>
+
+    <!-- Illuminated Jharokha Arches (Upper & Lower) -->
+    <g>
+      <path d="M895,520 L895,435 Q960,395 1025,435 L1025,520 Z" fill="url(#windowGlow)" stroke="#F3E5AB" stroke-width="2"/>
+      <path d="M895,700 L895,575 Q960,535 1025,575 L1025,700 Z" fill="url(#windowGlow)" stroke="#F3E5AB" stroke-width="2"/>
+      <!-- Side Arches -->
+      <path d="M775,520 L775,460 Q805,435 835,460 L835,520 Z" fill="url(#windowGlow)" stroke="#D4AF37" stroke-width="1.5"/>
+      <path d="M1085,520 L1085,460 Q1115,435 1145,460 L1145,520 Z" fill="url(#windowGlow)" stroke="#D4AF37" stroke-width="1.5"/>
+      <path d="M775,690 L775,600 Q805,575 835,600 L835,690 Z" fill="url(#windowGlow)" stroke="#D4AF37" stroke-width="1.5"/>
+      <path d="M1085,690 L1085,600 Q1115,575 1145,600 L1145,690 Z" fill="url(#windowGlow)" stroke="#D4AF37" stroke-width="1.5"/>
+    </g>
+  </g>
+
+  <!-- Lake & Golden Reflections -->
+  <rect y="740" width="1920" height="340" fill="url(#lake)"/>
+  <line x1="0" y1="740" x2="1920" y2="740" stroke="#D4AF37" stroke-opacity="0.45" stroke-width="2"/>
+
+  <!-- Water Shimmer Streaks -->
+  <g fill="#F6C453" opacity="0.22">
+    <ellipse cx="960" cy="800" rx="180" ry="6"/>
+    <ellipse cx="960" cy="845" rx="140" ry="5"/>
+    <ellipse cx="960" cy="895" rx="100" ry="4"/>
+    <ellipse cx="805" cy="820" rx="65" ry="4"/>
+    <ellipse cx="1115" cy="820" rx="65" ry="4"/>
+    <ellipse cx="525" cy="810" rx="50" ry="3"/>
+    <ellipse cx="1395" cy="810" rx="50" ry="3"/>
+  </g>
+
+  <!-- Floating Diyas on the Lake -->
+  <g>
+    <ellipse cx="320" cy="870" rx="22" ry="6" fill="#92400E"/>
+    <ellipse cx="320" cy="862" rx="6" ry="10" fill="#FEF08A"/>
+    <ellipse cx="640" cy="940" rx="28" ry="8" fill="#92400E"/>
+    <ellipse cx="640" cy="930" rx="7" ry="12" fill="#FEF08A"/>
+    <ellipse cx="1280" cy="910" rx="26" ry="7" fill="#92400E"/>
+    <ellipse cx="1280" cy="901" rx="7" ry="11" fill="#FEF08A"/>
+    <ellipse cx="1580" cy="860" rx="20" ry="6" fill="#92400E"/>
+    <ellipse cx="1580" cy="852" rx="6" ry="9" fill="#FEF08A"/>
+  </g>
+</svg>

@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: #FAF8F4;
+    color: #1F2421;
+  }
+
+  body {
+    background-color: #FAF8F4;
+    background-image: radial-gradient(rgba(154, 123, 62, 0.06) 0.75px, transparent 0.75px);
+    background-size: 24px 24px;
+    color: #1F2421;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #F3EFE7;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #C8D5CB;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #5E7264;
+  }
+}
+
+/* Subtle editorial card surface */
+.editorial-card {
+  background-color: #FDFCF9;
+  border: 1px solid rgba(181, 148, 87, 0.28);
+  box-shadow: 0 12px 36px rgba(31, 36, 33, 0.045);
+}
+
+/* Subtle warm accent text */
+.text-antique-gold {
+  color: #8B6F38;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

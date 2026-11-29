@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+  <defs>
+    <linearGradient id="cbg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#470B16"/>
+      <stop offset="100%" stop-color="#160307"/>
+    </linearGradient>
+    <linearGradient id="cgold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF1B8"/>
+      <stop offset="50%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#8A6414"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#cbg)"/>
+  <rect x="28" y="28" width="544" height="744" rx="20" fill="none" stroke="url(#cgold)" stroke-width="2" opacity="0.6"/>
+  <path d="M65,730 L65,240 Q65,110 300,65 Q535,110 535,240 L535,730 Z" fill="none" stroke="url(#cgold)" stroke-width="1.5" opacity="0.4"/>
+  
+      <g transform="translate(300,370)">
+        <path d="M0,-120 Q55,-30 0,60 Q-55,-30 0,-120 Z" fill="#F59E0B" opacity="0.85"/>
+        <path d="M0,-75 Q30,-15 0,48 Q-30,-15 0,-75 Z" fill="#FEF08A"/>
+        <polygon points="-75,95 75,95 55,60 -55,60" fill="url(#cgold)"/>
+      </g>
+  <text x="300" y="655" text-anchor="middle" fill="url(#cgold)" font-family="serif" font-size="22" letter-spacing="4">VOWS BY THE SACRED FIRE</text>
+  <text x="300" y="695" text-anchor="middle" fill="#F7E7CE" font-family="serif" font-style="italic" font-size="16" opacity="0.75">Aarav &amp; Meera</text>
+</svg>

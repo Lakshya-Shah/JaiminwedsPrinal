@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="70%">
+      <stop offset="0%" stop-color="#F6F9F6"/>
+      <stop offset="100%" stop-color="#E8EFE9"/>
+    </radialGradient>
+    <linearGradient id="goldLine" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#C5A56A"/>
+      <stop offset="50%" stop-color="#9A7B3E"/>
+      <stop offset="100%" stop-color="#C5A56A"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <!-- Minimalist Arch Frame -->
+  <path d="M160,540 L160,235 Q160,105 400,80 Q640,105 640,235 L640,540"
+        fill="none" stroke="url(#goldLine)" stroke-width="1.5" opacity="0.55"/>
+  <path d="M178,540 L178,242 Q178,125 400,102 Q622,125 622,242 L622,540"
+        fill="none" stroke="#5E7264" stroke-width="0.9" stroke-dasharray="4 5" opacity="0.45"/>
+  <!-- Soft Botanical Halo -->
+  <circle cx="400" cy="285" r="118" fill="#DCE7DE" opacity="0.45"/>
+  <circle cx="400" cy="285" r="126" fill="none" stroke="url(#goldLine)" stroke-width="0.9" opacity="0.4"/>
+  
+      <g transform="translate(400,285)" stroke="#4A5D50" fill="none" stroke-width="1.8">
+        <circle cx="0" cy="0" r="20" fill="#5E7264" fill-opacity="0.16"/>
+        <path d="M0,-82 C20,-42 20,-15 0,0 C-20,-15 -20,-42 0,-82 Z" fill="#5E7264" fill-opacity="0.12"/>
+        <path d="M0,82 C20,42 20,15 0,0 C-20,15 -20,42 0,82 Z" fill="#5E7264" fill-opacity="0.12"/>
+        <path d="M-82,0 C-42,20 -15,20 0,0 C-15,-20 -42,-20 -82,0 Z" fill="#5E7264" fill-opacity="0.12"/>
+        <path d="M82,0 C42,20 15,20 0,0 C15,-20 42,-20 82,0 Z" fill="#5E7264" fill-opacity="0.12"/>
+        <path d="M-56,-56 C-18,-38 -8,-22 0,0 C-22,-8 -38,-18 -56,-56 Z" stroke="#9A7B3E"/>
+        <path d="M56,-56 C18,-38 8,-22 0,0 C22,-8 38,-18 56,-56 Z" stroke="#9A7B3E"/>
+        <path d="M-56,56 C-18,38 -8,22 0,0 C-22,8 -38,18 -56,56 Z" stroke="#9A7B3E"/>
+        <path d="M56,56 C18,38 8,22 0,0 C22,8 38,18 56,56 Z" stroke="#9A7B3E"/>
+      </g>
+  <text x="400" y="485" text-anchor="middle" fill="#6D5830" font-family="serif" font-size="18" letter-spacing="6" opacity="0.85">MEHENDI • मेहंदी</text>
+</svg>
