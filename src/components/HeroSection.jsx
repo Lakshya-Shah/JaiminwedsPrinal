@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 import { weddingConfig } from '../config/weddingConfig';
+import { BotanicalCorner, FlutteringButterflies, GaneshCrest } from './BotanicalDecor';
 
 export default function HeroSection({ isLanguageHindi }) {
   return (
@@ -12,49 +13,36 @@ export default function HeroSection({ isLanguageHindi }) {
         aria-hidden="true"
       />
 
-      {/* Fine Double Stationery Frame */}
-      <div className="absolute inset-4 sm:inset-8 border border-gold-300/55 pointer-events-none" aria-hidden="true" />
-      <div className="absolute inset-6 sm:inset-10 border border-gold-300/25 pointer-events-none hidden sm:block" aria-hidden="true" />
+      {/* Rounded-Arch Stationery Border Matching Reference */}
+      <div className="absolute inset-4 sm:inset-8 rounded-[32px] sm:rounded-t-[160px] sm:rounded-b-[32px] border border-gold-300/65 pointer-events-none" aria-hidden="true" />
 
-      {/* Delicate Botanical Corner Flourishes (Top-Left & Top-Right) */}
-      <svg
-        className="absolute top-6 left-6 sm:top-10 sm:left-10 w-16 h-16 sm:w-24 sm:h-24 text-sage-500/35 pointer-events-none"
-        viewBox="0 0 100 100"
-        fill="none"
-        aria-hidden="true"
-      >
-        <path d="M8,88 C12,52 28,26 88,8" stroke="currentColor" strokeWidth="1.2" />
-        <path d="M22,58 C12,48 16,34 28,36 C32,48 26,56 22,58 Z" fill="currentColor" fillOpacity="0.25" />
-        <path d="M46,34 C36,24 42,12 54,16 C56,28 50,34 46,34 Z" fill="currentColor" fillOpacity="0.25" />
-        <circle cx="14" cy="14" r="2.2" fill="#9A7B3E" fillOpacity="0.5" />
-      </svg>
-      <svg
-        className="absolute top-6 right-6 sm:top-10 sm:right-10 w-16 h-16 sm:w-24 sm:h-24 text-sage-500/35 pointer-events-none -scale-x-100"
-        viewBox="0 0 100 100"
-        fill="none"
-        aria-hidden="true"
-      >
-        <path d="M8,88 C12,52 28,26 88,8" stroke="currentColor" strokeWidth="1.2" />
-        <path d="M22,58 C12,48 16,34 28,36 C32,48 26,56 22,58 Z" fill="currentColor" fillOpacity="0.25" />
-        <path d="M46,34 C36,24 42,12 54,16 C56,28 50,34 46,34 Z" fill="currentColor" fillOpacity="0.25" />
-        <circle cx="14" cy="14" r="2.2" fill="#9A7B3E" fillOpacity="0.5" />
-      </svg>
+      {/* Lush Botanical Banana Leaves & Peacock in Bottom-Left */}
+      <BotanicalCorner className="absolute -bottom-2 -left-2 w-48 sm:w-72 md:w-80 opacity-90 z-10" />
 
-      {/* Top Auspicious Invocation */}
+      {/* Fluttering Butterflies */}
+      <FlutteringButterflies />
+
+      {/* Top Auspicious Ganesh Crest & Invocation */}
       <motion.div
         initial={{ opacity: 0, y: -10 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.7 }}
-        className="relative z-10 text-center"
+        className="relative z-10 text-center flex flex-col items-center"
       >
-        <p className="inline-block px-5 py-1.5 rounded-full border border-gold-300/70 bg-ivory-50/95 shadow-sm font-cinzel text-gold-700 text-[11px] sm:text-xs tracking-[0.18em] sm:tracking-[0.28em] uppercase">
-          {isLanguageHindi ? weddingConfig.wedding.auspiciousMantraHi : weddingConfig.wedding.auspiciousMantraEn}
+        <GaneshCrest className="w-11 h-11 text-sage-700 mb-1.5" />
+        <p className="font-cormorant italic text-base sm:text-lg text-sage-700">
+          {isLanguageHindi ? "श्री गणेशाय नमः" : "Shri Ganeshay Namah"}
         </p>
+        <div className="flex items-center gap-2 w-28 mt-2.5" aria-hidden="true">
+          <span className="flex-1 h-[1px] bg-gold-300" />
+          <span className="w-1.5 h-1.5 rotate-45 bg-gold-500" />
+          <span className="flex-1 h-[1px] bg-gold-300" />
+        </div>
       </motion.div>
 
       {/* Central Editorial Showcase */}
-      <div className="relative z-10 text-center max-w-2xl mx-auto my-auto py-8">
+      <div className="relative z-20 text-center max-w-2xl mx-auto my-auto py-8">
         <motion.p
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -74,7 +62,7 @@ export default function HeroSection({ isLanguageHindi }) {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="relative mx-auto mb-8 w-60 sm:w-72"
+          className="relative mx-auto mb-8 w-56 sm:w-68"
         >
           <div className="aspect-[4/3.6] rounded-t-full rounded-b-2xl p-2 bg-ivory-50 border border-gold-300 shadow-[0_20px_50px_rgba(31,36,33,0.1)]">
             <div className="w-full h-full rounded-t-full rounded-b-xl p-1 border border-gold-300/40 overflow-hidden">
@@ -85,7 +73,6 @@ export default function HeroSection({ isLanguageHindi }) {
               />
             </div>
           </div>
-          {/* Subtle Monogram Medallion Anchored at Arch Base */}
           <div className="mx-auto -mt-5 relative z-10 w-11 h-11 rounded-full bg-ivory-50 border border-gold-300 flex items-center justify-center shadow-sm">
             <span className="font-cinzel text-[10px] font-semibold text-gold-700 tracking-wider">
               {weddingConfig.couple.monogram.replace(/\s+/g, '')}
@@ -113,39 +100,36 @@ export default function HeroSection({ isLanguageHindi }) {
           </span>
         </motion.h1>
 
-        {/* Invitation Subheadline */}
-        <motion.p
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, delay: 0.2 }}
-          className="font-cormorant text-lg sm:text-xl text-ink-700 max-w-md mx-auto mt-5 leading-relaxed"
-        >
-          {isLanguageHindi
-            ? weddingConfig.wedding.invitationSubheadlineHi
-            : weddingConfig.wedding.invitationSubheadlineEn
-          }
-        </motion.p>
-
-        {/* Editorial Date & Venue Lockup */}
+        {/* Editorial Date & Venue Lockup (Matching Reference Styling) */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.7, delay: 0.25 }}
-          className="mt-7 pt-5 border-t border-gold-300/60 inline-flex flex-col items-center gap-2"
+          transition={{ duration: 0.7, delay: 0.2 }}
+          className="mt-6 flex flex-col items-center gap-2"
         >
-          <span className="px-4 py-1 rounded-full bg-sage-50 border border-sage-200 font-cinzel font-semibold text-xs sm:text-sm tracking-[0.22em] uppercase text-sage-700">
-            {isLanguageHindi ? weddingConfig.wedding.displayDateHi : "06 · February · 2028"}
-          </span>
-          <span className="font-cormorant text-base sm:text-lg text-ink-700">
+          <p className="font-playfair text-3xl sm:text-4xl text-gold-700 font-medium">
+            {isLanguageHindi ? weddingConfig.wedding.displayDateHi : "06 February 2028"}
+          </p>
+          <p className="font-cinzel text-xs tracking-[0.22em] uppercase text-sage-700 mt-1">
+            {isLanguageHindi ? "सायं ७:३० बजे से" : "7:30 PM Onwards"}
+          </p>
+          <p className="font-playfair text-xl sm:text-2xl text-sage-700">
             {isLanguageHindi ? weddingConfig.venue.nameHi : weddingConfig.venue.name}, {isLanguageHindi ? weddingConfig.venue.cityHi : weddingConfig.venue.city}
-          </span>
+          </p>
+          <div className="flex items-center gap-2 w-28 my-2" aria-hidden="true">
+            <span className="flex-1 h-[1px] bg-gold-300" />
+            <span className="w-1.5 h-1.5 rotate-45 bg-gold-500" />
+            <span className="flex-1 h-[1px] bg-gold-300" />
+          </div>
+          <p className="font-cormorant italic text-lg sm:text-xl text-sage-600">
+            {isLanguageHindi ? "आपके स्नेह की प्रतीक्षा में।" : "We'd love to celebrate with you."}
+          </p>
         </motion.div>
       </div>
 
       {/* Bottom Scroll Cue */}
-      <div className="relative z-10 flex flex-col items-center gap-1 text-ink-500">
+      <div className="relative z-20 flex flex-col items-center gap-1 text-ink-500">
         <a
           href="#invitation-letter"
           className="flex flex-col items-center gap-1 rounded-lg px-3 py-1 hover:text-ink-900 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sage-600"

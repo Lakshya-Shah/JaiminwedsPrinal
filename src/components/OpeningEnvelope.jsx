@@ -2,6 +2,7 @@ import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ChevronUp } from 'lucide-react';
 import { weddingConfig } from '../config/weddingConfig';
+import { BotanicalCorner, FlutteringButterflies, GaneshCrest } from './BotanicalDecor';
 
 export default function OpeningEnvelope({ onStartMusic, isLanguageHindi }) {
   const containerRef = useRef(null);
@@ -26,7 +27,7 @@ export default function OpeningEnvelope({ onStartMusic, isLanguageHindi }) {
   const rightFlapX = useTransform(scrollYProgress, [0.25, 0.75], ['0%', '100%']);
   const envelopeOpacity = useTransform(scrollYProgress, [0.55, 0.9], [1, 0]);
 
-  // 4. Inner Warm Ivory Preview stays hidden until envelope begins opening
+  // 4. Inner Reference-Inspired Botanical Card Reveal (Hidden at scroll=0)
   const innerScale = useTransform(scrollYProgress, [0.18, 0.85], [0.95, 1]);
   const innerOpacity = useTransform(scrollYProgress, [0.18, 0.55], [0, 1]);
 
@@ -43,7 +44,7 @@ export default function OpeningEnvelope({ onStartMusic, isLanguageHindi }) {
 
   return (
     <div ref={containerRef} className="relative h-[190vh] w-full">
-      {/* Sticky Viewport Container: Dreamy Sunlit Editorial Foyer */}
+      {/* Sticky Viewport Container: Dreamy Sunlit Garden Stationery Foyer */}
       <div className="sticky top-0 h-screen w-full overflow-hidden bg-[#ECE3D5] flex items-center justify-center sm:p-6 md:p-10">
 
         {/* Softly Blurred Couple Sunset Backdrop with Warm Champagne Veil */}
@@ -61,28 +62,44 @@ export default function OpeningEnvelope({ onStartMusic, isLanguageHindi }) {
           aria-hidden="true"
         />
 
-        {/* Layer 1: Inner Light Ivory Invitation Reveal (Hidden at scroll=0) */}
+        {/* Animated Fluttering Butterflies Around the Welcome Suite */}
+        <FlutteringButterflies />
+
+        {/* Layer 1: Inner Reference-Style Botanical Arch Reveal (Hidden at scroll=0) */}
         <motion.div
           style={{ scale: innerScale, opacity: innerOpacity }}
-          className="absolute inset-0 z-0 flex flex-col items-center justify-center bg-ivory-100 text-ink-900 px-6 pointer-events-none"
+          className="absolute inset-0 z-0 flex flex-col items-center justify-center bg-ivory-100 text-ink-900 px-6 pointer-events-none overflow-hidden"
         >
-          <div className="absolute inset-6 sm:inset-10 border border-gold-500/30 pointer-events-none" />
-          <div className="relative z-10 text-center max-w-xl">
-            <p className="font-cinzel text-gold-700 text-xs sm:text-sm tracking-[0.22em] uppercase mb-4">
-              {isLanguageHindi ? weddingConfig.wedding.auspiciousMantraHi : weddingConfig.wedding.auspiciousMantraEn}
+          {/* Rounded-Arch Stationery Border */}
+          <div className="absolute inset-4 sm:inset-8 rounded-[36px] sm:rounded-t-[140px] sm:rounded-b-[36px] border border-gold-300/65 pointer-events-none" />
+
+          {/* Botanical Banana Leaves & Peacock in Bottom-Left */}
+          <BotanicalCorner className="absolute -bottom-2 -left-2 w-48 sm:w-64 opacity-85" />
+
+          <div className="relative z-10 text-center max-w-md flex flex-col items-center">
+            <GaneshCrest className="w-11 h-11 text-sage-700 mb-2" />
+            <p className="font-cormorant italic text-lg sm:text-xl text-sage-700 mb-3">
+              {isLanguageHindi ? "श्री गणेशाय नमः" : "Shri Ganeshay Namah"}
             </p>
-            <p className="font-cormorant italic text-lg sm:text-2xl text-ink-700 tracking-wide mb-3">
-              {isLanguageHindi ? weddingConfig.wedding.invitationHeadlineHi : weddingConfig.wedding.invitationHeadlineEn}
+            <div className="flex items-center gap-2 w-32 mb-5" aria-hidden="true">
+              <span className="flex-1 h-[1px] bg-gold-300" />
+              <span className="w-1.5 h-1.5 rotate-45 bg-gold-500" />
+              <span className="flex-1 h-[1px] bg-gold-300" />
+            </div>
+            <p className="font-cinzel text-[11px] tracking-[0.25em] uppercase text-gold-700 mb-2">
+              {isLanguageHindi ? weddingConfig.couple.groom.firstName + " एवं " + weddingConfig.couple.bride.firstName : "Jaimin & Prinal"}
             </p>
-            <p className="font-playfair text-4xl sm:text-6xl font-semibold text-ink-900 tracking-tight">
-              {weddingConfig.couple.groom.firstName}
+            <p className="font-playfair text-4xl sm:text-5xl font-semibold text-gold-700 tracking-tight">
+              {isLanguageHindi ? "०६ फरवरी २०२८" : "06 February 2028"}
             </p>
-            <span className="font-script text-3xl sm:text-4xl text-gold-700 block my-1">&amp;</span>
-            <p className="font-playfair text-4xl sm:text-6xl font-semibold text-ink-900 tracking-tight">
-              {weddingConfig.couple.bride.firstName}
+            <p className="font-cinzel text-[11px] tracking-[0.22em] uppercase text-sage-700 mt-4">
+              {isLanguageHindi ? "सायं ७:३० बजे से" : "7:30 PM Onwards"}
             </p>
-            <p className="font-cormorant text-base sm:text-lg text-ink-700 tracking-wider uppercase mt-6">
-              {isLanguageHindi ? weddingConfig.wedding.displayDateHi : weddingConfig.wedding.displayDateEn}
+            <p className="font-playfair text-xl sm:text-2xl text-sage-700 mt-2">
+              {isLanguageHindi ? weddingConfig.venue.nameHi : weddingConfig.venue.name}
+            </p>
+            <p className="font-cormorant italic text-lg text-sage-600 mt-5">
+              {isLanguageHindi ? "आपके स्नेह की प्रतीक्षा में।" : "We'd love to celebrate with you."}
             </p>
           </div>
         </motion.div>
@@ -138,60 +155,11 @@ export default function OpeningEnvelope({ onStartMusic, isLanguageHindi }) {
               }}
             />
 
-            {/* Fine Gold Foil Inner Frame */}
-            <div className="absolute inset-3 sm:inset-4 border border-gold-500/35 sm:rounded-xl pointer-events-none z-30" />
+            {/* Fine Rounded-Arch Gold Inner Frame (Matching Reference Silhouette) */}
+            <div className="absolute inset-3 sm:inset-4 border border-gold-500/35 rounded-2xl sm:rounded-xl pointer-events-none z-30" />
 
-            {/* Two-Pass Blind-Embossed Organic Botanical Relief (z-[25]) */}
-            <svg
-              className="absolute inset-0 w-full h-full pointer-events-none z-[25]"
-              viewBox="0 0 400 700"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-            >
-              {/* Left Organic Olive & Blossom Vine */}
-              <g transform="translate(1.3, 1.3)" stroke="#C2B299" strokeOpacity="0.6" strokeWidth="1.4" fill="none" strokeLinecap="round">
-                <path d="M36,675 C56,535 28,390 44,235 C54,145 36,72 48,24" />
-                {[95, 175, 255, 345, 435, 520, 600].map((y, idx) => (
-                  <g key={`ls-${idx}`} transform={`translate(${idx % 2 === 0 ? 40 : 44}, ${y})`}>
-                    <path d="M0,0 C-14,-4 -22,-14 -16,-20 C-8,-18 -2,-8 0,0 Z" />
-                    <path d="M0,-6 C14,-10 22,-18 16,-24 C8,-22 2,-12 0,-6 Z" />
-                    <path d="M0,-14 C-4,-24 4,-24 0,-14" />
-                  </g>
-                ))}
-              </g>
-              <g stroke="#FFFFFF" strokeOpacity="0.92" strokeWidth="1.1" fill="none" strokeLinecap="round">
-                <path d="M36,675 C56,535 28,390 44,235 C54,145 36,72 48,24" />
-                {[95, 175, 255, 345, 435, 520, 600].map((y, idx) => (
-                  <g key={`lh-${idx}`} transform={`translate(${idx % 2 === 0 ? 40 : 44}, ${y})`}>
-                    <path d="M0,0 C-14,-4 -22,-14 -16,-20 C-8,-18 -2,-8 0,0 Z" />
-                    <path d="M0,-6 C14,-10 22,-18 16,-24 C8,-22 2,-12 0,-6 Z" />
-                    <path d="M0,-14 C-4,-24 4,-24 0,-14" />
-                  </g>
-                ))}
-              </g>
-
-              {/* Right Organic Olive & Blossom Vine */}
-              <g transform="translate(1.3, 1.3)" stroke="#C2B299" strokeOpacity="0.6" strokeWidth="1.4" fill="none" strokeLinecap="round">
-                <path d="M364,675 C344,535 372,390 356,235 C346,145 364,72 352,24" />
-                {[95, 175, 255, 345, 435, 520, 600].map((y, idx) => (
-                  <g key={`rs-${idx}`} transform={`translate(${idx % 2 === 0 ? 360 : 356}, ${y})`}>
-                    <path d="M0,0 C14,-4 22,-14 16,-20 C8,-18 2,-8 0,0 Z" />
-                    <path d="M0,-6 C-14,-10 -22,-18 -16,-24 C-8,-22 -2,-12 0,-6 Z" />
-                    <path d="M0,-14 C4,-24 -4,-24 0,-14" />
-                  </g>
-                ))}
-              </g>
-              <g stroke="#FFFFFF" strokeOpacity="0.92" strokeWidth="1.1" fill="none" strokeLinecap="round">
-                <path d="M364,675 C344,535 372,390 356,235 C346,145 364,72 352,24" />
-                {[95, 175, 255, 345, 435, 520, 600].map((y, idx) => (
-                  <g key={`rh-${idx}`} transform={`translate(${idx % 2 === 0 ? 360 : 356}, ${y})`}>
-                    <path d="M0,0 C14,-4 22,-14 16,-20 C8,-18 2,-8 0,0 Z" />
-                    <path d="M0,-6 C-14,-10 -22,-18 -16,-24 C-8,-22 -2,-12 0,-6 Z" />
-                    <path d="M0,-14 C4,-24 -4,-24 0,-14" />
-                  </g>
-                ))}
-              </g>
-            </svg>
+            {/* Botanical Banana Leaves & Peacock in Bottom-Left of Envelope */}
+            <BotanicalCorner className="absolute -bottom-3 -left-3 w-48 sm:w-56 z-[26] opacity-90" />
 
             {/* Left Flap */}
             <motion.div style={{ x: leftFlapX }} className="absolute inset-0 z-10 pointer-events-none">
@@ -220,7 +188,7 @@ export default function OpeningEnvelope({ onStartMusic, isLanguageHindi }) {
               </svg>
             </motion.div>
 
-            {/* Top Flap with Couple Editorial Title */}
+            {/* Top Flap with Ganesh Crest & Couple Editorial Title */}
             <motion.div
               style={{
                 rotateX: topFlapRotate,
@@ -238,17 +206,23 @@ export default function OpeningEnvelope({ onStartMusic, isLanguageHindi }) {
                 <polyline points="0,0 50,51 100,0" fill="none" stroke="#C5B293" strokeWidth="0.45" />
               </svg>
 
-              {/* Editorial Title Printed on Top Envelope Flap */}
-              <div className="absolute inset-x-0 top-10 sm:top-12 text-center px-8">
-                <p className="font-cinzel text-[10px] sm:text-[11px] tracking-[0.28em] uppercase text-gold-700 mb-2">
-                  {isLanguageHindi ? "शुभ विवाह निमंत्रण" : "The Wedding Invitation"}
+              {/* Editorial Header Printed on Top Envelope Flap */}
+              <div className="absolute inset-x-0 top-6 sm:top-8 text-center px-8 flex flex-col items-center">
+                <GaneshCrest className="w-9 h-9 text-sage-700 mb-1.5" />
+                <p className="font-cormorant italic text-sm text-sage-700 mb-2">
+                  {isLanguageHindi ? "श्री गणेशाय नमः" : "Shri Ganeshay Namah"}
                 </p>
+                <div className="flex items-center gap-2 w-24 mb-2.5" aria-hidden="true">
+                  <span className="flex-1 h-[1px] bg-gold-300" />
+                  <span className="w-1.5 h-1.5 rotate-45 bg-gold-500" />
+                  <span className="flex-1 h-[1px] bg-gold-300" />
+                </div>
                 <p className="font-playfair text-2xl sm:text-3xl font-semibold text-ink-900 tracking-tight">
                   {weddingConfig.couple.groom.firstName}
                   <span className="font-script text-gold-700 mx-2 font-normal">&amp;</span>
                   {weddingConfig.couple.bride.firstName}
                 </p>
-                <p className="font-cinzel text-[10px] tracking-[0.24em] uppercase text-sage-700 mt-1.5">
+                <p className="font-cinzel text-[10px] tracking-[0.24em] uppercase text-sage-700 mt-1">
                   {isLanguageHindi ? "०६ · फरवरी · २०२८" : "06 · February · 2028"}
                 </p>
               </div>
@@ -275,18 +249,6 @@ export default function OpeningEnvelope({ onStartMusic, isLanguageHindi }) {
                 className="pointer-events-auto group flex flex-col items-center justify-center cursor-pointer select-none rounded-2xl p-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-sage-600 focus-visible:ring-offset-4 focus-visible:ring-offset-[#F8F3EA]"
               >
                 <div className="relative flex items-center justify-center w-24 h-24 sm:w-28 sm:h-28">
-                  {/* Delicate Sage Botanical Sprig Tucked Behind Wax Seal */}
-                  <svg
-                    viewBox="0 0 120 120"
-                    className="absolute -top-6 -right-6 w-20 h-20 text-sage-600/75 pointer-events-none rotate-12"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <path d="M25,95 Q55,55 95,20" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-                    <path d="M46,70 C36,56 44,44 56,50 C58,62 50,68 46,70 Z" fill="currentColor" fillOpacity="0.45" />
-                    <path d="M66,52 C78,56 88,46 82,36 C72,38 66,46 66,52 Z" fill="currentColor" fillOpacity="0.45" />
-                    <path d="M74,38 C64,26 72,16 84,22 C84,32 78,36 74,38 Z" fill="currentColor" fillOpacity="0.45" />
-                  </svg>
                   <div className="absolute inset-1 rounded-full bg-black/25 blur-md translate-y-2" />
                   <svg
                     viewBox="0 0 120 120"
