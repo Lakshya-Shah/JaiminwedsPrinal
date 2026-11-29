@@ -1,9 +1,9 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Calendar, Clock, MapPin, Shirt } from 'lucide-react';
+import { Calendar, Clock, MapPin, Shirt, Download } from 'lucide-react';
 import { weddingConfig } from '../config/weddingConfig';
 
-// Format ISO +05:30 string to local IST YYYYMMDDTHHMMSS for TZID=Asia/Kolkata
+// Format ISO +05:30 string to local IST YYYYMMDDTHHMMSS for TZID=Asia/Kolkata & Google Calendar
 const formatIstLocal = (isoString) => {
   const match = isoString.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})/);
   if (!match) return '';
@@ -14,8 +14,27 @@ const formatUtcStamp = (date) => {
   return date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
 };
 
+const getGoogleCalendarUrl = (event) => {
+  const dtStart = formatIstLocal(event.startDateTime);
+  const dtEnd = formatIstLocal(event.endDateTime);
+  const title = `${event.nameEn} — ${weddingConfig.couple.groom.firstName} & ${weddingConfig.couple.bride.firstName} Wedding`;
+  const details = `${event.taglineEn}\nDress Code: ${event.dressCodeEn}\nVenue: ${event.venueEn}, ${weddingConfig.venue.name}`;
+  const location = `${event.venueEn}, ${weddingConfig.venue.name}, ${weddingConfig.venue.fullAddress}`;
+
+  const params = new URLSearchParams({
+    action: 'TEMPLATE',
+    text: title,
+    dates: `${dtStart}/${dtEnd}`,
+    ctz: 'Asia/Kolkata',
+    details,
+    location,
+  });
+
+  return `https://calendar.google.com/calendar/render?${params.toString()}`;
+};
+
 export default function EventsSection({ isLanguageHindi }) {
-  const handleAddToCalendar = (event) => {
+  const handleDownloadIcs = (event) => {
     const dtStart = formatIstLocal(event.startDateTime);
     const dtEnd = formatIstLocal(event.endDateTime);
     const dtStamp = formatUtcStamp(new Date());
@@ -143,15 +162,26 @@ export default function EventsSection({ isLanguageHindi }) {
                   </div>
                 </div>
 
-                {/* Action Buttons */}
-                <div className="mt-6 pt-4 border-t border-ivory-300 flex items-center gap-2.5">
-                  <button
-                    type="button"
-                    onClick={() => handleAddToCalendar(event)}
+                {/* Action Buttons: Direct Google Calendar + Secondary .ics & Map */}
+                <div className="mt-6 pt-4 border-t border-ivory-300 flex items-center gap-2">
+                  <a
+                    href={getGoogleCalendarUrl(event)}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="flex-1 py-2.5 px-3 rounded-xl border border-sage-200 bg-sage-50 hover:bg-sage-100 text-sage-700 text-xs font-cinzel font-semibold tracking-wider uppercase transition-colors flex items-center justify-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-sage-600"
                   >
                     <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>{isLanguageHindi ? "कैलेंडर में जोड़ें" : "Add to Calendar"}</span>
+                    <span>{isLanguageHindi ? "गूगल कैलेंडर में जोड़ें" : "Add to Calendar"}</span>
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={() => handleDownloadIcs(event)}
+                    aria-label={isLanguageHindi ? `${event.nameHi} की .ics फ़ाइल डाउनलोड करें` : `Download .ics calendar file for ${event.nameEn}`}
+                    title={isLanguageHindi ? ".ics फ़ाइल डाउनलोड करें (Apple/Outlook)" : "Download .ics (Apple / Outlook)"}
+                    className="p-2.5 rounded-xl border border-ivory-300 hover:border-sage-500 text-ink-700 hover:text-sage-700 transition-colors flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-sage-600"
+                  >
+                    <Download className="w-4 h-4" aria-hidden="true" />
                   </button>
 
                   <a
