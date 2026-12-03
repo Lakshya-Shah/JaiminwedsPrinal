@@ -1,0 +1,509 @@
+.wedding-site {
+  --paper: #fcf4e4;
+  --cream: #fff9ed;
+  --blush: #f1ded7;
+  --garden: #e5ecdc;
+  --leaf: #435849;
+  --berry: #743d44;
+  --line: #bda17a;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  background: var(--paper);
+  color: #433a31;
+}
+
+.invite-closed { overflow: hidden; }
+.wedding-site section[id] { scroll-margin-top: 4rem; }
+.wedding-site :focus-visible { outline: 2px solid var(--berry); outline-offset: 4px; }
+.invite-hero h1:focus, .date-paper h2:focus { outline: none; }
+
+.invite-cover {
+  position: fixed;
+  z-index: 60;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  isolation: isolate;
+  overflow: auto;
+  perspective: 1200px;
+  transition: visibility 1s;
+}
+
+.invite-cover--open {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.cover-door {
+  position: absolute;
+  inset-block: 0;
+  width: 50%;
+  z-index: -1;
+  backface-visibility: hidden;
+  background-color: #f1e3d5;
+  background-image:
+    linear-gradient(180deg, #faefdde6 10%, #f8eddf91 52%, #c4aa9360),
+    url('/images/palace/wedding-garden.webp');
+  background-size: 100% 100%, max(100vw, 130svh) auto;
+  background-repeat: no-repeat;
+  transition: transform 1s cubic-bezier(.56, .04, .22, 1), opacity .5s .48s;
+}
+
+.cover-door::after {
+  content: '';
+  position: absolute;
+  inset: clamp(9px, 2.2vw, 30px);
+  border: 1px solid #9e7d61;
+  outline: 1px solid #ad8f7177;
+  outline-offset: -5px;
+  border-radius: 46% 46% 2px 2px / 29% 29% 2px 2px;
+}
+
+.cover-door--left {
+  left: 0;
+  transform-origin: left;
+  background-position: center, left 70%;
+  box-shadow: inset -11px 0 22px -18px #36221e;
+}
+
+.cover-door--right {
+  right: 0;
+  transform-origin: right;
+  background-position: center, right 70%;
+  box-shadow: inset 11px 0 22px -18px #36221e;
+}
+
+.invite-cover--open .cover-door--left { transform: rotateY(-92deg); opacity: 0; }
+.invite-cover--open .cover-door--right { transform: rotateY(92deg); opacity: 0; }
+.invite-cover--open .cover-copy { opacity: 0; transform: scale(.97); }
+
+.cover-copy {
+  width: min(100%, 34rem);
+  text-align: center;
+  padding: clamp(1.7rem, 5vh, 3.15rem) clamp(1rem, 4vw, 2.4rem);
+  border: 1px solid #b69a74;
+  border-radius: 48% 48% 2px 2px / 35% 35% 2px 2px;
+  background: radial-gradient(ellipse at 50% 28%, #fffaf0 12%, #fff6e5 57%, #f0dac8);
+  box-shadow: inset 0 0 0 6px #fff2dd, inset 0 0 0 7px #b69a7499, 0 24px 70px #56382f51;
+  transition: opacity .26s, transform .32s;
+}
+
+.invite-kicker {
+  color: var(--leaf);
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: .73rem;
+  font-weight: 600;
+  letter-spacing: .19em;
+  text-transform: uppercase;
+}
+.cover-copy [lang='hi'] { font-size: .9rem; letter-spacing: .03em; }
+.cover-seal {
+  display: grid;
+  place-items: center;
+  width: 3.6rem;
+  aspect-ratio: 1;
+  margin: .75rem auto 1.05rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 28%, #ac6970, #743d44 65%, #592b34);
+  box-shadow: inset 0 0 0 3px #ffffff24, inset 0 0 0 4px #6c353e, 0 4px 9px #60423c5e;
+  color: #fff3de;
+  font: italic 600 1.38rem var(--serif);
+}
+
+.cover-names, .invite-hero h1 {
+  color: var(--berry);
+  font: 500 clamp(3.3rem, 9.3vw, 6.4rem)/.97 var(--serif);
+  letter-spacing: -.045em;
+}
+.cover-names { font-size: clamp(2.75rem, 8.5vw, 4.65rem); margin: .65rem 0; }
+.cover-names em, .invite-hero h1 em { font-size: .7em; font-weight: 400; }
+.invite-flourish {
+  display: flex;
+  width: clamp(5.25rem, 16vw, 9rem);
+  align-items: center;
+  gap: .55rem;
+  margin: .65rem auto;
+  color: #956849;
+}
+.invite-flourish::before, .invite-flourish::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #956849);
+}
+.invite-flourish::after { transform: scaleX(-1); }
+.invite-flourish svg { width: .95rem; height: .95rem; }
+.cover-message {
+  max-width: 18rem;
+  margin: .85rem auto 1.35rem;
+  font: 600 1.19rem/1.22 var(--serif);
+}
+.cover-copy .invite-button {
+  padding-inline: 1.35rem;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 2px #ffffff26, 0 4px 12px #743d443c;
+}
+
+.invite-button, .invite-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  min-height: 44px;
+  border: 1px solid var(--berry);
+  color: var(--cream);
+  background: var(--berry);
+  transition: background .2s;
+}
+.invite-button { padding: .55rem 1.15rem; border-radius: 3px; font-size: .8rem; font-weight: 600; }
+.invite-icon { width: 44px; border-radius: 50%; background: var(--cream); color: var(--berry); }
+.invite-button:hover { background: #592b34; }
+.invite-icon:hover { background: var(--blush); }
+
+.invite-hero {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  position: relative;
+  min-height: 100svh;
+  isolation: isolate;
+  text-align: center;
+  background: #f4e9d4;
+  overflow: hidden;
+}
+
+.hero-garden, .hero-light {
+  position: absolute;
+  pointer-events: none;
+  z-index: -2;
+  inset: 0;
+}
+.hero-garden { background: url('/images/palace/wedding-garden.webp') center 58% / cover no-repeat; }
+.hero-light {
+  z-index: -1;
+  background: radial-gradient(ellipse at 16% 50%, #fff5cf66, transparent 56%);
+  opacity: .3;
+}
+.invite-hero--open .hero-garden { animation: garden-drift 22s ease-in-out infinite alternate; }
+.invite-hero--open .hero-light { animation: garden-light 9s ease-in-out infinite alternate; }
+.invite-hero--open .hero-copy { animation: hero-arrive .9s .24s both; }
+
+@keyframes garden-drift {
+  from { transform: scale(1); }
+  to { transform: scale(1.065) translateX(-1%); }
+}
+@keyframes garden-light { to { opacity: .8; transform: translateX(6%); } }
+@keyframes hero-arrive {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.invite-hero::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(180deg, #fff7e5a6, transparent 53%, transparent 76%, var(--garden));
+}
+.hero-copy { padding: clamp(3.5rem, 12vh, 8.5rem) 1rem 3rem; align-self: start; }
+.hero-copy h1 { margin: .45rem 0 .8rem; }
+.hero-copy .invite-flourish { margin-top: 0; }
+.hero-location { font: italic 600 clamp(1.35rem, 3vw, 1.85rem) var(--serif); color: var(--leaf); }
+.hero-scroll {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin-bottom: clamp(1.5rem, 6vh, 3rem);
+  padding: .65rem .95rem;
+  border-radius: 2rem;
+  color: var(--leaf);
+  background: var(--cream);
+  box-shadow: 0 4px 14px #55473724;
+  font-size: .8rem;
+  font-weight: 600;
+}
+
+.invite-section { padding: clamp(3.5rem, 9vw, 7.5rem) 1.25rem; }
+.invite-section h2, .invite-footer h2, .wedding-site :is(#events, #venue, #rsvp) h2 {
+  color: var(--berry);
+  font: 600 clamp(2.55rem, 6vw, 4.2rem)/.98 var(--serif);
+  letter-spacing: -.035em;
+}
+.invite-heading { text-align: center; margin-bottom: 2.3rem; }
+.section-flower { color: var(--berry); width: 2rem; height: 2rem; margin: 0 auto .85rem; }
+.family-section, .date-section {
+  text-align: center;
+  background-color: var(--garden);
+  background-image: radial-gradient(#72836140 1px, transparent 1px), linear-gradient(150deg, #fff8e464, transparent 70%);
+  background-size: 21px 21px, 100% 100%;
+}
+.family-paper, .date-paper {
+  position: relative;
+  margin-inline: auto;
+  padding: clamp(2rem, 6vw, 4.3rem) clamp(1.25rem, 5vw, 3rem);
+  border: 1px solid var(--line);
+  outline: 1px solid #c7ae88;
+  outline-offset: -8px;
+  background: radial-gradient(ellipse at center, var(--cream), #f8ead3);
+  box-shadow: 0 16px 45px #65583a1c;
+}
+.family-scroll {
+  --scroll-duration: .9s;
+  position: relative;
+  max-width: 52rem;
+  margin-inline: auto;
+  filter: drop-shadow(0 16px 20px #65583a26);
+}
+.family-paper {
+  clip-path: inset(50% 0);
+  transition: clip-path var(--scroll-duration) cubic-bezier(.2, .7, .35, 1);
+  box-shadow: none;
+}
+.family-scroll[data-unfurled='true'] .family-paper { clip-path: inset(0); }
+.family-roller {
+  position: absolute;
+  left: -.4rem;
+  right: -.4rem;
+  top: 50%;
+  height: .85rem;
+  border: 1px solid #986b4e;
+  border-radius: 99px;
+  background: linear-gradient(#966047, #d9ad80 29%, #f4d5a7 47%, #a97751 90%);
+  box-shadow: 0 4px 8px #6140303f;
+  transition: top var(--scroll-duration) cubic-bezier(.2, .7, .35, 1);
+}
+.family-roller--top { transform: translateY(-92%); }
+.family-roller--bottom { transform: translateY(-8%); }
+.family-scroll[data-unfurled='true'] .family-roller--top { top: 0; }
+.family-scroll[data-unfurled='true'] .family-roller--bottom { top: 100%; }
+.family-pair { display: grid; grid-template-columns: repeat(2, 1fr); margin-top: 2rem; }
+.family-pair > div { padding: .9rem; }
+.family-pair > div + div { border-left: 1px solid #c7ae88; }
+.family-pair h3 { font: italic 600 clamp(2.2rem, 6vw, 3.45rem)/1.12 var(--serif); color: var(--berry); }
+.family-pair p:not(.invite-kicker) { font: 600 1.18rem/1.25 var(--serif); margin-top: .3rem; }
+
+.story-section {
+  background:
+    radial-gradient(ellipse at 10% 35%, #efd8cb9c, transparent 45%),
+    radial-gradient(ellipse at 92% 54%, #e0e8d6ad, transparent 43%),
+    var(--paper);
+  padding-block: clamp(3rem, 7vw, 6rem);
+}
+.story-section .invite-heading { margin-bottom: .25rem; }
+
+.story-rail {
+  --frame-gap: clamp(1rem, 4vw, 3rem);
+  --line-gutter: clamp(1rem, 4vw, 2.6rem);
+  container-type: inline-size;
+  max-width: 76rem;
+  margin-inline: auto;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--line-gutter);
+  scrollbar-width: none;
+  user-select: none;
+}
+.story-rail::-webkit-scrollbar { display: none; }
+.story-rail[data-dragging='true'] { scroll-snap-type: none; }
+.story-rail[data-dragging='true'], .story-rail[data-dragging='true'] button { cursor: grabbing; }
+
+.story-line {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--frame-gap);
+  width: max-content;
+  min-width: 100%;
+  padding: 2.85rem var(--line-gutter) 1.8rem;
+}
+.story-line::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 2.95rem;
+  height: 5px;
+  border-radius: 3px;
+  transform: rotate(.38deg);
+  background:
+    repeating-linear-gradient(120deg, #714e3980 0 2px, #d9b98d9c 2px 4px, transparent 4px 6px),
+    linear-gradient(#b29065, #e7c699 38%, #8f6944 95%);
+  box-shadow: 0 2px 5px #58372347;
+}
+
+.story-hanging-photo {
+  --frame-angle: -2.8deg;
+  position: relative;
+  width: clamp(14rem, 29cqi, 23rem);
+  padding-top: 1.2rem;
+  scroll-snap-align: start;
+}
+.story-hanging-photo:nth-child(2n) {
+  --frame-angle: 2.4deg;
+  padding-top: 1.45rem;
+}
+.story-hanging-photo:nth-child(3n) { --frame-angle: -1.6deg; }
+
+.story-clasp {
+  position: absolute;
+  z-index: 1;
+  top: -.42rem;
+  left: calc(50% - .42rem);
+  width: .84rem;
+  height: 2.4rem;
+  pointer-events: none;
+  border: 1px solid #8b613f;
+  border-radius: .22rem .22rem .15rem .15rem;
+  background: linear-gradient(90deg, #94724a, #e5c689 27%, #d4b17a 66%, #937048);
+  box-shadow: 2px 3px 4px #38221646;
+  transform: rotate(var(--frame-angle));
+}
+.story-clasp::after {
+  content: '';
+  position: absolute;
+  inset: 1.3rem 2px auto;
+  height: 3px;
+  border-radius: 2px;
+  background: #876241;
+  box-shadow: 0 1px #f2d4a1;
+}
+
+.story-photo {
+  display: block;
+  width: 100%;
+  padding: .6rem .65rem .75rem;
+  border: 1px solid #a77c50;
+  outline: 1px solid #d1b084;
+  outline-offset: -5px;
+  border-radius: 2px;
+  background: linear-gradient(155deg, #fff9ed, #f5e8d0);
+  box-shadow: 0 7px 0 -5px #987c5d, 0 15px 24px -12px #61473470;
+  text-align: center;
+  color: var(--berry);
+  font: italic 600 clamp(1.12rem, 2.6vw, 1.45rem)/1.15 var(--serif);
+  transform: rotate(var(--frame-angle));
+  transform-origin: top center;
+  transition: transform .44s cubic-bezier(.2, .7, .3, 1), box-shadow .3s ease;
+  cursor: grab;
+}
+.story-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  height: auto;
+  object-fit: cover;
+  margin-bottom: .65rem;
+  border: 1px solid #b79b7985;
+}
+.story-photo:focus-visible { outline: 2px solid var(--berry); outline-offset: 4px; }
+@media (hover: hover) {
+  .story-rail:not([data-dragging='true']) .story-photo:hover {
+    transform: rotate(0);
+    box-shadow: 0 12px 22px -9px #6147347a;
+  }
+}
+
+.story-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(.55rem, 3vw, 1.1rem);
+  margin-top: .25rem;
+}
+.story-controls .invite-icon { border-color: #a87e60; flex-shrink: 0; }
+.story-navigation { width: min(53vw, 13rem); text-align: center; }
+.story-navigation p { margin-top: .45rem; color: var(--leaf); font: italic 600 1.09rem/1.1 var(--serif); }
+.story-progress { height: 3px; border-radius: 99px; background: #b58c6273; }
+.story-progress span {
+  display: block;
+  width: 26%;
+  height: 100%;
+  margin-left: calc(var(--gallery-progress) * 74%);
+  border-radius: inherit;
+  background: var(--berry);
+}
+.story-notes { max-width: 38rem; margin: 2rem auto 0; }
+.story-notes details { border-bottom: 1px solid #c9ae8a77; padding: .7rem 0; }
+.story-notes summary { cursor: pointer; font: 600 1.33rem var(--serif); color: var(--leaf); }
+.story-notes p { padding: .5rem 0 .3rem 1rem; font: 500 1.22rem/1.2 var(--serif); }
+.photo-dialog { width: min(94vw, 58rem); max-height: 94svh; padding: .65rem; border: 1px solid var(--line); background: var(--cream); color: var(--berry); }
+.photo-dialog::backdrop { background: #292120df; }
+.photo-dialog img { width: 100%; max-height: 67svh; object-fit: contain; }
+.photo-dialog-bar { display: flex; justify-content: flex-end; align-items: center; padding: .25rem; }
+.photo-dialog-controls { justify-content: space-between; gap: .45rem; text-align: center; font: 600 1.2rem var(--serif); }
+.photo-dialog-controls span { display: block; font: .7rem 'Plus Jakarta Sans', sans-serif; }
+.photo-dialog-controls button { flex-shrink: 0; }
+
+.date-section {
+  background-color: var(--blush);
+  background-image: radial-gradient(#a16c7046 1px, transparent 1px), linear-gradient(150deg, #fff8e482, transparent 70%);
+}
+.date-paper { max-width: 43rem; border-radius: 49% 49% 0 0 / 25% 25% 0 0; padding-top: clamp(3.3rem, 9vw, 5.3rem); }
+.date-parts { display: grid; grid-template-columns: repeat(3, 1fr); margin: 2rem auto 1.35rem; max-width: 30rem; }
+.date-parts { gap: clamp(.35rem, 2vw, .8rem); }
+.date-tile {
+  padding: .6rem .15rem;
+  background: #fff9ef;
+  border: 1px solid #c7ae88;
+  box-shadow: 0 3px 7px #8c57461a;
+  perspective: 320px;
+}
+.date-tile strong { display: block; }
+.date-tile-value { animation: date-flip .52s var(--reveal-delay) cubic-bezier(.18, .75, .25, 1) both; }
+@keyframes date-flip {
+  from { opacity: 0; transform: rotateX(-85deg) translateY(9px); }
+  to { opacity: 1; transform: rotateX(0) translateY(0); }
+}
+.date-parts span { display: block; color: var(--leaf); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; }
+.date-parts strong { color: var(--berry); font: 600 clamp(1.25rem, 5vw, 3rem)/1.15 var(--serif); }
+.date-actions p { margin-bottom: .8rem; font: italic 600 1.25rem var(--serif); }
+.date-section > section { padding: 2.5rem 0 0; background: transparent; }
+.date-section > section h2 { font-size: clamp(2.1rem, 5vw, 3rem); }
+
+.wedding-site #events { background: radial-gradient(ellipse at top, #fff9ed, var(--paper) 62%); }
+.wedding-site #events article {
+  border-radius: 48% 48% .4rem .4rem / clamp(2.6rem, 7vw, 5rem) clamp(2.6rem, 7vw, 5rem) .4rem .4rem;
+  background: var(--cream);
+}
+.wedding-site #events .ceremony-art {
+  border-radius: 46% 46% .2rem .2rem / 29% 29% .2rem .2rem;
+  border: 1px solid #c7ae8899;
+}
+.wedding-site #events [aria-label*="calendar file"], .wedding-site #events [title="View Venue Map"] {
+  min-width: 44px;
+  min-height: 44px;
+}
+.wedding-site #events h3, .wedding-site #venue h3 { color: var(--berry); font-family: var(--serif); font-size: 1.8rem; }
+.wedding-site #venue { background: var(--garden); }
+.wedding-site #rsvp { background: var(--cream); }
+.wedding-site #rsvp .bg-sage-600 { background: var(--berry); }
+.invite-footer {
+  padding: 3rem 1.25rem max(5rem, env(safe-area-inset-bottom));
+  border-top: 1px solid #c7ae88;
+  text-align: center;
+  background: radial-gradient(ellipse at top center, #fff2df, var(--blush) 72%);
+  color: var(--berry);
+}
+.invite-footer > svg { margin: 0 auto .65rem; }
+.invite-footer p:first-of-type { font: italic 600 2rem var(--serif); }
+.invite-footer p:last-of-type, .invite-footer a { font-size: .8rem; }
+.invite-footer a { display: inline-block; margin-top: 1.2rem; text-decoration: underline; text-underline-offset: .25rem; }
+
+@media (max-width: 650px) {
+  .hero-garden { background-position: 70% 58%; }
+  .hero-scroll { margin-bottom: 4.75rem; }
+  .story-hanging-photo { width: min(76cqi, 21rem); }
+  .family-pair { grid-template-columns: 1fr; margin-top: 1.35rem; }
+  .family-pair > div + div { border-left: 0; border-top: 1px solid #c7ae88; }
+}
+
+@media (max-height: 485px) {
+  .invite-cover { place-items: start center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .invite-cover, .cover-door, .cover-copy, .family-paper, .family-roller { transition: none; }
+  .invite-hero--open :is(.hero-garden, .hero-light, .hero-copy), .date-tile-value { animation: none; }
+  .family-scroll .family-paper { clip-path: inset(0); }
+  .family-scroll .family-roller--top { top: 0; }
+  .family-scroll .family-roller--bottom { top: 100%; }
+}

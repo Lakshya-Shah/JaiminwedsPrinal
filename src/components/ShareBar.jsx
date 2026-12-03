@@ -2,8 +2,14 @@ import React, { useState, useEffect } from 'react';
 import { Copy, Check, MessageCircle, Globe, Menu, X } from 'lucide-react';
 import { weddingConfig } from '../config/weddingConfig';
 
+function getInvitationUrl() {
+  const url = new URL(window.location.href);
+  url.hash = '';
+  return url.href;
+}
+
 export default function ShareBar({ isLanguageHindi, setIsLanguageHindi }) {
-  const [copied, setCopied] = useState(false);
+  const [copyStatus, setCopyStatus] = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navItems = [
@@ -22,16 +28,20 @@ export default function ShareBar({ isLanguageHindi, setIsLanguageHindi }) {
     return () => window.removeEventListener('keydown', handleEsc);
   }, [mobileMenuOpen]);
 
-  const handleCopyLink = () => {
-    navigator.clipboard.writeText(window.location.href);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
+  const handleCopyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(getInvitationUrl());
+      setCopyStatus('copied');
+    } catch {
+      setCopyStatus('failed');
+    }
+    setTimeout(() => setCopyStatus(''), 2500);
   };
 
   const handleShareWhatsApp = () => {
     const text = isLanguageHindi
-      ? `${weddingConfig.sharing.messageHi} ${window.location.href}`
-      : `${weddingConfig.sharing.messageEn} ${window.location.href}`;
+      ? `${weddingConfig.sharing.messageHi} ${getInvitationUrl()}`
+      : `${weddingConfig.sharing.messageEn} ${getInvitationUrl()}`;
     const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
     window.open(url, '_blank', 'noopener,noreferrer');
   };
@@ -87,7 +97,7 @@ export default function ShareBar({ isLanguageHindi, setIsLanguageHindi }) {
               aria-label={isLanguageHindi ? "निमंत्रण लिंक कॉपी करें" : "Copy invitation link"}
               title={isLanguageHindi ? "लिंक कॉपी करें" : "Copy Invitation Link"}
             >
-              {copied ? <Check className="w-4 h-4 text-sage-600" aria-hidden="true" /> : <Copy className="w-4 h-4" aria-hidden="true" />}
+              {copyStatus === 'copied' ? <Check className="w-4 h-4 text-sage-600" aria-hidden="true" /> : <Copy className="w-4 h-4" aria-hidden="true" />}
             </button>
 
             <button
@@ -136,9 +146,11 @@ export default function ShareBar({ isLanguageHindi, setIsLanguageHindi }) {
       </header>
 
       {/* Copy Link Toast Notification */}
-      {copied && (
+      {copyStatus && (
         <div role="status" aria-live="polite" className="fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-sage-700 text-ivory-50 text-xs font-sans tracking-wide shadow-lg">
-          {isLanguageHindi ? "लिंक कॉपी हो गया!" : "Invitation link copied to clipboard!"}
+          {copyStatus === 'copied'
+            ? (isLanguageHindi ? "लिंक कॉपी हो गया!" : "Invitation link copied to clipboard!")
+            : (isLanguageHindi ? "लिंक कॉपी नहीं हो सका।" : "Couldn’t copy the invitation link.")}
         </div>
       )}
     </>

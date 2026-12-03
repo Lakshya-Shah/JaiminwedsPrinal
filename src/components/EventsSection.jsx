@@ -79,19 +79,10 @@ export default function EventsSection({ isLanguageHindi }) {
           transition={{ duration: 0.7 }}
           className="text-center mb-14"
         >
-          <span className="font-cinzel text-xs tracking-[0.22em] uppercase text-sage-600 block mb-2">
-            {isLanguageHindi ? "॥ मांगलिक उत्सव कार्यक्रम ॥" : "The Celebrations"}
-          </span>
           <h2 className="font-playfair text-3xl sm:text-5xl font-semibold text-ink-900 tracking-tight">
-            {isLanguageHindi ? "मांगलिक प्रसंग" : "Wedding Itinerary"}
+            {isLanguageHindi ? "मांगलिक प्रसंग" : "Wedding Ceremonies"}
           </h2>
           <div className="w-16 h-[1px] bg-gold-500/60 mx-auto mt-4" />
-          <p className="font-cormorant italic text-ink-700 text-lg sm:text-xl max-w-xl mx-auto mt-3">
-            {isLanguageHindi
-              ? "हर रस्म, हर पल आपके सानिध्य से महक उठेगा।"
-              : "Each ceremonial ritual weaves tradition, festivity, and sacred heritage."
-            }
-          </p>
         </motion.div>
 
         {/* 6 Event Cards Grid */}
@@ -107,16 +98,13 @@ export default function EventsSection({ isLanguageHindi }) {
             >
               {/* Event Artwork inside Clean Mat */}
               <div className="p-3 pb-0">
-                <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-ivory-200">
+                <div className="ceremony-art relative w-full aspect-[4/3] overflow-hidden bg-ivory-200">
                   <img
                     src={event.image}
-                    alt={isLanguageHindi ? event.nameHi : event.nameEn}
+                    alt=""
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                     loading="lazy"
                   />
-                  <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-ivory-50/90 border border-gold-300 text-[10px] font-cinzel text-ink-900 tracking-widest uppercase">
-                    {isLanguageHindi ? `प्रसंग 0${index + 1}` : `Event 0${index + 1}`}
-                  </div>
                 </div>
               </div>
 
